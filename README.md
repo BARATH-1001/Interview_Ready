@@ -8,7 +8,7 @@ Practise all five rounds that Indian campus drives use (aptitude, logical reason
 - your strongest and weakest topics,
 - a 7-day plan.
 
-**Live app:** _coming soon_
+**Live app:** https://interview-ready-india.streamlit.app
 
 | Home | A question with its worked answer |
 |---|---|
