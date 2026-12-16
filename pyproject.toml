@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "interviewready"
+version = "0.1.0"
+description = "Placement preparation for Indian freshers: adaptive aptitude, reasoning, technical, communication and HR rounds with a PDF readiness report"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scikit-learn>=1.3",
+    "joblib>=1.3",
+    "sentence-transformers>=3.0",
+    "pyspellchecker>=0.8",
+    "matplotlib>=3.8",
+    "fpdf2>=2.7",
+]
+
+[project.optional-dependencies]
+app = ["streamlit>=1.45"]
+dev = ["pytest>=7", "ruff==0.17.6", "pyarrow>=14"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py310"
+src = ["src", "app"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "C4", "SIM"]
+ignore = ["E741"]
+
+[tool.ruff.lint.per-file-ignores]
+"app/ui.py" = ["E501"]
+"app/views/about.py" = ["E501"]
+"src/interviewready/verbal.py" = ["E501"]
+"src/interviewready/reasoning.py" = ["E501"]
+"src/interviewready/aptitude.py" = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["interviewready", "ui", "views"]
