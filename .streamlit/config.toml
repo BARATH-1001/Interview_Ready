@@ -1,30 +1,30 @@
 [theme.light]
-primaryColor = "#FF7A1A"
-backgroundColor = "#FFFBF6"
-secondaryBackgroundColor = "#F6F3FB"
-textColor = "#1A1D33"
-borderColor = "#ECE6F2"
+primaryColor = "#DB2777"
+backgroundColor = "#FBF9FF"
+secondaryBackgroundColor = "#F3EFFE"
+textColor = "#191736"
+borderColor = "#E9E1FB"
 baseRadius = "0.75rem"
 
 [theme.light.sidebar]
-backgroundColor = "#141B4D"
-secondaryBackgroundColor = "#1F2766"
-textColor = "#E6E8FF"
-primaryColor = "#FF9A4D"
+backgroundColor = "#1E1250"
+secondaryBackgroundColor = "#2C1F6B"
+textColor = "#EDEBFF"
+primaryColor = "#F472B6"
 
 [theme.dark]
-primaryColor = "#FF7A1A"
-backgroundColor = "#0B0F24"
-secondaryBackgroundColor = "#1A2249"
-textColor = "#EEF0FF"
-borderColor = "#262F5C"
+primaryColor = "#F472B6"
+backgroundColor = "#060818"
+secondaryBackgroundColor = "#17163A"
+textColor = "#F4F2FF"
+borderColor = "#2B2860"
 baseRadius = "0.75rem"
 
 [theme.dark.sidebar]
-backgroundColor = "#141B4D"
-secondaryBackgroundColor = "#1F2766"
-textColor = "#E6E8FF"
-primaryColor = "#FF9A4D"
+backgroundColor = "#1E1250"
+secondaryBackgroundColor = "#2C1F6B"
+textColor = "#EDEBFF"
+primaryColor = "#F472B6"
 
 [server]
 maxUploadSize = 10

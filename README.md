@@ -19,6 +19,10 @@ Practise all five rounds that Indian campus drives use (aptitude, logical reason
 | **Writing scored like an examiner** | **Full mock test** |
 | ![Writing](docs/screenshots/writing.jpg) | ![Mock](docs/screenshots/mock.jpg) |
 
+Light mode:
+
+![Light mode](docs/screenshots/light_mode.jpg)
+
 The PDF report: [sample (3 pages)](docs/sample_report.pdf)
 
 ## The problem

@@ -1,9 +1,6 @@
 import streamlit as st
 
-from ui import BLURB, ICONS, ROUND_NAMES, SHORT, metrics, ring, round_scores, state
-
-COLORS = {"aptitude": "#FF7A1A", "reasoning": "#3B4FE0", "technical": "#7C3AED",
-          "communication": "#0EA5A4", "hr": "#12A150"}
+from ui import BLURB, ICONS, PALETTE, ROUND_NAMES, SHORT, cvars, metrics, ring, round_scores, state
 
 state()
 st.markdown(
@@ -27,9 +24,9 @@ for col, k in zip(cols, ROUND_NAMES, strict=True):
     with col:
         s = scores.get(k)
         st.markdown(
-            f'<div class="card round"><div class="bar" style="background:{COLORS[k]}"></div>'
+            f'<div class="card round" style="{cvars(k)}"><div class="bar"></div>'
             f'<div style="display:flex;justify-content:space-between;align-items:center">'
-            f'<span class="ico">{ICONS[k]}</span>{ring(s, 54)}</div>'
+            f'<span class="ico">{ICONS[k]}</span>{ring(s, 54, colors=PALETTE[k])}</div>'
             f'<h4>{SHORT[k]}</h4><p>{BLURB[k]}</p></div>', unsafe_allow_html=True)
         if st.button("Practise", key=f"go_{k}", width="stretch"):
             st.session_state["practice_round"] = k
@@ -38,11 +35,11 @@ for col, k in zip(cols, ROUND_NAMES, strict=True):
 st.write("")
 st.markdown("### How it works")
 s1, s2, s3 = st.columns(3)
-s1.markdown('<div class="card"><b>1 · Answer</b><p style="color:var(--muted)">Questions get harder or easier '
+s1.markdown('<div class="card glow"><b>1 · Answer</b><p style="color:var(--muted)">Questions get harder or easier '
             'with your answers, like the real online tests (TCS NQT, AMCAT).</p></div>', unsafe_allow_html=True)
-s2.markdown('<div class="card"><b>2 · Learn</b><p style="color:var(--muted)">Every answer comes with the method. '
+s2.markdown('<div class="card glow"><b>2 · Learn</b><p style="color:var(--muted)">Every answer comes with the method. '
             'Writing and HR answers get scores and tips from trained models.</p></div>', unsafe_allow_html=True)
-s3.markdown('<div class="card"><b>3 · Get your report</b><p style="color:var(--muted)">A PDF with charts: your '
+s3.markdown('<div class="card glow"><b>3 · Get your report</b><p style="color:var(--muted)">A PDF with charts: your '
             'level, the company tier you clear and your ₹ package target.</p></div>', unsafe_allow_html=True)
 
 m = metrics()

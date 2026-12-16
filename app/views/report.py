@@ -14,7 +14,7 @@ from interviewready.readiness import (
     package,
     readiness_label,
 )
-from ui import GEN, ICONS, ROUND_NAMES, SHORT, ring, round_levels, round_scores, salary_table, state
+from ui import GEN, ICONS, PALETTE, ROUND_NAMES, SHORT, cvars, ring, round_levels, round_scores, salary_table, state
 
 ss = state()
 p = ss.profile
@@ -46,7 +46,7 @@ if len(taken) < 5:
 
 c1, c2, c3 = st.columns([1, 1.25, 1.25])
 with c1:
-    st.markdown(f'<div class="card" style="text-align:center">{ring(ov, 150, "overall readiness")}'
+    st.markdown(f'<div class="card glow" style="text-align:center">{ring(ov, 150, "readiness")}'
                 f'<div style="font-family:Sora;font-weight:700;margin-top:.3rem">{label}</div></div>',
                 unsafe_allow_html=True)
 with c2:
@@ -70,8 +70,8 @@ st.markdown('<div class="tierline">' + "".join(
 st.write("")
 cols = st.columns(5)
 for col, k in zip(cols, ROUND_NAMES, strict=True):
-    col.markdown(f'<div class="card" style="text-align:center">{ICONS[k]}<br>{ring(scores.get(k), 84)}'
-                 f'<div style="font-weight:600;font-size:.85rem">{SHORT[k]}</div>'
+    col.markdown(f'<div class="card mini" style="{cvars(k)}">{ICONS[k]}<br>{ring(scores.get(k), 84, colors=PALETTE[k])}'
+                 f'<div class="t">{SHORT[k]}</div>'
                  f'<div style="color:var(--muted);font-size:.78rem">{levels.get(k, "not taken")}</div></div>',
                  unsafe_allow_html=True)
 

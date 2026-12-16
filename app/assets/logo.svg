@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="320" height="64" viewBox="0 0 320 64">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#FF7A1A"/><stop offset="0.55" stop-color="#3B4FE0"/><stop offset="1" stop-color="#12A150"/>
+      <stop offset="0" stop-color="#F97316"/><stop offset="0.35" stop-color="#EC4899"/><stop offset="0.7" stop-color="#8B5CF6"/><stop offset="1" stop-color="#06B6D4"/>
     </linearGradient>
   </defs>
   <rect x="2" y="4" width="56" height="56" rx="16" fill="url(#g)"/>
   <text x="30" y="42" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="800" fill="#fff">IR</text>
   <text x="72" y="36" font-family="Segoe UI, Arial, sans-serif" font-size="27" font-weight="800" fill="#FFFFFF">InterviewReady</text>
-  <text x="73" y="55" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#C9CDF5">Placement prep · India</text>
+  <text x="73" y="55" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#F0ABFC">Placement prep · India</text>
 </svg>

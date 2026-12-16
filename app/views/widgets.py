@@ -9,7 +9,7 @@ import streamlit as st
 
 from interviewready import hr as hrmod
 from interviewready.verbal import WRITING_PROMPTS
-from ui import GEN, ICONS, ROUND_NAMES, embed, ring, score_writing, state
+from ui import GEN, ICONS, ROUND_NAMES, cvars, embed, ring, score_writing, state
 
 LEVEL = {1: "Easy", 2: "Medium", 3: "Hard"}
 
@@ -38,7 +38,7 @@ def mcq(rk: str, topic: str | None = None, key: str = "p") -> bool:
     q = cur["q"]
     with st.container(key=f"{key}_{rk}_qcard"):
         st.markdown(
-            f'<div class="qcard"><div class="qmeta"><span class="pill">{ICONS[rk]} {ROUND_NAMES[rk]}</span>'
+            f'<div class="qcard"><div class="qmeta"><span class="pill round-pill" style="{cvars(rk)}">{ICONS[rk]} {ROUND_NAMES[rk]}</span>'
             f'<span class="pill">{html.escape(q.topic)}</span>'
             f'<span class="pill {"ok" if q.level == 1 else "warn" if q.level == 2 else "bad"}">{LEVEL[q.level]}</span>'
             f'</div><div class="qtext">{html.escape(q.text)}</div></div>', unsafe_allow_html=True)
@@ -54,10 +54,9 @@ def mcq(rk: str, topic: str | None = None, key: str = "p") -> bool:
                 st.rerun()
             return False
         ok = cur.get("ok")
-        msg = ("✅ Correct!" if ok else f"❌ Not quite. Correct answer: **{q.correct}**")
-        st.markdown(f'<div class="verdict {"ok" if ok else "bad"}">', unsafe_allow_html=True)
-        st.markdown(msg + f"\n\n💡 {q.explanation}")
-        st.markdown("</div>", unsafe_allow_html=True)
+        msg = ("✅ <b>Correct!</b>" if ok else f"❌ Not quite. Correct answer: <b>{html.escape(str(q.correct))}</b>")
+        st.markdown(f'<div class="verdict {"ok" if ok else "bad"}">{msg}<div style="margin-top:.35rem;color:var(--muted)">'
+                    f'💡 {html.escape(q.explanation)}</div></div>', unsafe_allow_html=True)
     return True
 
 
@@ -73,7 +72,7 @@ def writing_task(key: str = "p", prompt_key: str | None = None) -> bool:
         prompt_key = st.selectbox("Writing task", keys, key=f"{key}_wprompt",
                                   format_func=lambda k: {p[0]: p[1] for p in WRITING_PROMPTS}[k][:70] + "…")
     text_prompt = {p[0]: p[1] for p in WRITING_PROMPTS}[prompt_key]
-    st.markdown(f'<div class="qcard"><div class="qmeta"><span class="pill">🗣️ Communication</span>'
+    st.markdown(f'<div class="qcard"><div class="qmeta"><span class="pill round-pill" style="{cvars("communication")}">🗣️ Communication</span>'
                 f'<span class="pill">Writing</span></div><div class="qtext">{html.escape(text_prompt)}</div></div>',
                 unsafe_allow_html=True)
     with st.form(f"{key}_wform_{prompt_key}", border=False):
@@ -113,7 +112,7 @@ def hr_answer(key: str = "p", qkey: str | None = None) -> bool:
         qkey = st.selectbox("HR question", [q.key for q in hrmod.QUESTIONS], key=f"{key}_hrq",
                             format_func=lambda k: hrmod.BY_KEY[k].text)
     q = hrmod.BY_KEY[qkey]
-    st.markdown(f'<div class="qcard"><div class="qmeta"><span class="pill">🤝 HR interview</span>'
+    st.markdown(f'<div class="qcard"><div class="qmeta"><span class="pill round-pill" style="{cvars("hr")}">🤝 HR interview</span>'
                 f'<span class="pill">{"STAR story" if q.kind == "story" else "Pitch"}</span></div>'
                 f'<div class="qtext">“{html.escape(q.text)}”</div></div>', unsafe_allow_html=True)
     st.caption("💡 " + q.tip)
