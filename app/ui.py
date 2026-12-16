@@ -134,6 +134,14 @@ h3 { color: var(--ink); font-weight: 700; }
 .tierline > div { flex:1; border-radius:12px; padding:.6rem .8rem; border:1px dashed var(--border); color: var(--muted); font-size:.8rem; background: var(--surface); }
 .tierline > div.hit { border:1px solid color-mix(in srgb, var(--green) 45%, transparent); color: var(--ink); background: color-mix(in srgb, var(--green) 8%, var(--surface)); }
 .tierline b { display:block; font-family:'Plus Jakarta Sans'; font-size:.92rem; }
+/* smaller screens: let column rows wrap instead of squeezing */
+@media (max-width: 1180px) {
+  [data-testid="stMain"] [data-testid="stHorizontalBlock"] { flex-wrap: wrap; row-gap: 1rem; }
+  [data-testid="stMain"] [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] { min-width: 190px; flex: 1 1 190px; }
+  .round { min-height: 0; } .round p { min-height: 0; }
+  .tierline { flex-wrap: wrap; } .tierline > div { min-width: 180px; }
+  .hero h1 { font-size: 2.2rem; }
+}
 </style>
 """
 

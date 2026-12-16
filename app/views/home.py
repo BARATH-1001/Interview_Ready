@@ -12,7 +12,7 @@ st.markdown(
     unsafe_allow_html=True)
 
 c1, c2, _ = st.columns([1.3, 1.2, 2])
-if c1.button("🚀  Take the full mock test", type="primary", width="stretch"):
+if c1.button("🚀  Take the mock test", type="primary", width="stretch"):
     st.switch_page("views/mock.py")
 if c2.button("🎯  Practise one round", width="stretch"):
     st.switch_page("views/practice.py")
