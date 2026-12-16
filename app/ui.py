@@ -137,7 +137,7 @@ h3 { color: var(--ink); font-weight: 700; }
 /* smaller screens: let column rows wrap instead of squeezing */
 @media (max-width: 1180px) {
   [data-testid="stMain"] [data-testid="stHorizontalBlock"] { flex-wrap: wrap; row-gap: 1rem; }
-  [data-testid="stMain"] [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] { min-width: 190px; flex: 1 1 190px; }
+  [data-testid="stMain"] [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] { min-width: 190px; flex-grow: 1; }
   .round { min-height: 0; } .round p { min-height: 0; }
   .tierline { flex-wrap: wrap; } .tierline > div { min-width: 180px; }
   .hero h1 { font-size: 2.2rem; }
