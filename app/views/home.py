@@ -29,7 +29,7 @@ for col, k in zip(cols, ROUND_NAMES, strict=True):
             f'<span class="ico">{ICONS[k]}</span>{ring(s, 54, colors=PALETTE[k])}</div>'
             f'<h4>{SHORT[k]}</h4><p>{BLURB[k]}</p></div>', unsafe_allow_html=True)
         if st.button("Practise", key=f"go_{k}", width="stretch"):
-            st.session_state["practice_round"] = k
+            st.session_state["practice_round"] = st.session_state["_last_round"] = k
             st.switch_page("views/practice.py")
 
 st.write("")

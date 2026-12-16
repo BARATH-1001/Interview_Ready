@@ -8,10 +8,21 @@ st.markdown('<div class="eyebrow">Practice</div>', unsafe_allow_html=True)
 st.markdown("## Practise one round")
 
 keys = list(ROUND_NAMES)
-default = ss.get("practice_round", "aptitude")
-rk = st.segmented_control("Round", keys, default=default, key="practice_round",
+if not ss.get("practice_round"):
+    ss["practice_round"] = ss.get("_last_round", "aptitude")
+
+
+def _keep_round() -> None:
+    # clicking the selected chip again would clear it; keep the last round instead
+    if ss.get("practice_round"):
+        ss["_last_round"] = ss["practice_round"]
+    else:
+        ss["practice_round"] = ss.get("_last_round", "aptitude")
+
+
+rk = st.segmented_control("Round", keys, key="practice_round", on_change=_keep_round,
                           format_func=lambda k: f"{ICONS[k]} {SHORT[k]}",
-                          label_visibility="collapsed") or default
+                          label_visibility="collapsed") or ss["practice_round"]
 
 left, right = st.columns([2.6, 1])
 with right:

@@ -47,7 +47,7 @@ if len(taken) < 5:
 c1, c2, c3 = st.columns([1, 1.25, 1.25])
 with c1:
     st.markdown(f'<div class="card glow" style="text-align:center">{ring(ov, 150, "readiness")}'
-                f'<div style="font-family:Sora;font-weight:700;margin-top:.3rem">{label}</div></div>',
+                f'<div style="font-family:Plus Jakarta Sans;font-weight:700;margin-top:.3rem">{label}</div></div>',
                 unsafe_allow_html=True)
 with c2:
     st.markdown(f'<div class="card"><div class="eyebrow">Package you can target</div>'
@@ -58,7 +58,7 @@ with c3:
     tname = tier.name if tier else "Not yet at campus-drive level"
     ex = tier.examples if tier else "Startups and small IT firms; aim for mass-recruiter drives next."
     st.markdown(f'<div class="card"><div class="eyebrow" style="color:var(--royal)">Companies you are ready for</div>'
-                f'<div style="font-family:Sora;font-weight:700;font-size:1.15rem;margin:.2rem 0">{tname}</div>'
+                f'<div style="font-family:Plus Jakarta Sans;font-weight:700;font-size:1.15rem;margin:.2rem 0">{tname}</div>'
                 f'<p style="color:var(--muted);font-size:.84rem;margin:0">{html.escape(ex)}</p></div>',
                 unsafe_allow_html=True)
 
